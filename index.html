@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarcoAssistance - Gestionnaire d'Expertises</title>
+    <meta name="description" content="Application pour gérer et suivre les expertises judiciaires">
+    <meta name="theme-color" content="#4a5568">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="apple-touch-icon" href="logo.jpg">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="logo.jpg" alt="MarcoAssistance" style="height: 80px; margin-bottom: 20px;">
+            <h1>Gestionnaire d'Expertises</h1>
+            <p>Glissez vos documents Word ici pour les ajouter</p>
+        </header>
+
+        <div class="drop-zone" id="dropZone">
+            <div class="drop-zone-content">
+                <span class="drop-icon">📄</span>
+                <p>Glissez et déposez vos fichiers .docx ici</p>
+                <p class="or">ou</p>
+                <button class="select-files-btn" id="selectFilesBtn">Sélectionner des fichiers</button>
+                <input type="file" id="fileInput" accept=".docx" multiple style="display: none;">
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="filters">
+                <button class="filter-btn active" data-status="in_progress">En cours</button>
+                <button class="filter-btn" data-status="all">Tous</button>
+                <button class="filter-btn" data-status="new">Nouveau</button>
+                <button class="filter-btn" data-status="reading1">1ère relecture</button>
+                <button class="filter-btn" data-status="reading2">2ème relecture</button>
+                <button class="filter-btn" data-status="reading3">3ème relecture</button>
+                <button class="filter-btn" data-status="completed">Terminé</button>
+            </div>
+            
+            <div class="sort-controls">
+                <label for="sortSelect">Trier par :</label>
+                <select id="sortSelect">
+                    <option value="dueDate">Date limite</option>
+                    <option value="uploadDate">Date d'ajout</option>
+                    <option value="fileName">Nom du fichier</option>
+                </select>
+            </div>
+            
+            <div class="data-controls">
+                <button class="data-btn" id="exportBtn" title="Sauvegarder la base de données">💾 Sauvegarder</button>
+                <button class="data-btn" id="importBtn" title="Importer une base de données">📁 Importer</button>
+                <input type="file" id="importFileInput" accept=".json" style="display: none;">
+            </div>
+        </div>
+
+        <div class="expertise-list" id="expertiseList">
+            <!-- Les expertises seront ajoutées ici dynamiquement -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Enregistrement du service worker pour la PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/MarcoAssistance/sw.js')
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
